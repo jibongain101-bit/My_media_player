@@ -1,0 +1,36 @@
+name: Build XENO APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create project files from XENO-all-files-copy-paste.md
+        run: |
+          python3 - <<'PY'
+          import re, os
+          s = open("XENO-all-files-copy-paste.md", encoding="utf-8").read()
+          items = re.findall(r"## \d+\. `([^`]+)`\n\n```[a-z]*\n(.*?)\n```\n", s, re.S)
+          print("files found:", len(items))
+          for path, body in items:
+              if path.startswith(".github/"):
+                  continue
+              os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+              open(path, "w", encoding="utf-8").write(body + "\n")
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: XENO-Media-Player-APK
+          path: app/build/outputs/apk/release/*.apk
