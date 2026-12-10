@@ -1,7 +1,3 @@
-# XENO Media Player - সব ফাইল (কপি-পেস্ট)
-GitHub-এ repo খুলে **Add file → Create new file** চাপুন। নামের ঘরে নিচের path হুবহু কপি করে বসান (স্ল্যাশ দিলে ফোল্ডার নিজে তৈরি হয়), তারপর নিচের কোডটা পেস্ট করে **Commit** করুন। মোট 34 টা ফাইল।
-## ফাইলের তালিকা
-```
 .github/workflows/build.yml
 .gitignore
 README.md
